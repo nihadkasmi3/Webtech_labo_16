@@ -1,25 +1,21 @@
-const products = [
-  { name: 'toetsenbord', price: 45 },
-  { name: 'muis', price: 20 },
-  { name: 'monitor', price: 180 },
-  { name: 'webcam', price: 60 },
+function sortByAttribute(objectArray, attributeName) {
+  objectArray.sort((a, b) => {
+    if (a[attributeName] < b[attributeName]) return -1;
+    if (a[attributeName] > b[attributeName]) return 1;
+    return 0;
+  });
+  return objectArray;
+}
+
+const people = [
+  { name: 'Bob', age: 50 },
+  { name: 'Charlie', age: 45 },
+  { name: 'Alice', age: 30 },
 ];
 
-function findFirstExpensive(items, limit) {
-    return items.find((product) => product.price > limit);
-}
-console.log(findFirstExpensive(products, 50));
+const sortedByAge = sortByAttribute([...people], 'age');
+const sortedByName = sortByAttribute([...people], 'name');
 
-function findByName(items, name){
-    return items.find((product) => product.name === name);
-}
-console.log(findByName(products, 'muis'));
-
-const mostExpensive = findFirstExpensive(products, 500);
-
-if (mostExpensive === undefined) {
-    console.log('Geen product gevonden boven die prijs');
-} 
-else {
-  console.log(mostExpensive.name);
-}
+console.log('De originele array:', people);
+console.log('Gesorteerd op age:', sortedByAge);
+console.log('Gesorteerd op name:', sortedByName);
