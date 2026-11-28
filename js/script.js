@@ -1,15 +1,13 @@
-const plants = ["varen", "cactus", "roos", "tulp"];
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
-function printAll(plants) {
-    plants.forEach((plant) => {
-    console.log(plant);
-});
-}
-printAll(plants);
+function filterAndDouble(numbers) {
+    const evenNumbers = numbers.filter((numbers) => numbers % 2 === 0);
+    const doubleNumbers = evenNumbers.map((numbers) => numbers * 2);
 
-function printWithIndex(plants){
-    plants.forEach((plant, index) => {
-        console.log(index, plant);
-    });
+    return doubleNumbers;
 }
-printWithIndex(plants);
+
+const resultArray = filterAndDouble(numbers);
+
+console.log('De input array:', numbers);
+console.log('Gefilterd en verdubbeld:', resultArray);
