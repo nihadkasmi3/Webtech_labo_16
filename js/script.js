@@ -1,26 +1,15 @@
-function createCalculator(operation){
-    if (operation === 'add') {
-        return function (number1, number2, callback) {
-        const result = number1 + number2;
-        callback(result);
-    };
-    }else if (operation === 'multiply') {
-        return function (number1, number2, callback) {
-        const result = number1 * number2;
-        callback(result);
-    };
-    } else {
-      return null;
-  }
+const plants = ["varen", "cactus", "roos", "tulp"];
+
+function printAll(plants) {
+    plants.forEach((plant) => {
+    console.log(plant);
+});
 }
+printAll(plants);
 
-function printToConsole(result){
-        console.log(result);
+function printWithIndex(plants){
+    plants.forEach((plant, index) => {
+        console.log(index, plant);
+    });
 }
-
-const addCalculator = createCalculator('add');
-addCalculator(5, 10, printToConsole);
-
-const multiplyCalculator = createCalculator('multiply');
-multiplyCalculator(3, 4, printToConsole);
-
+printWithIndex(plants);
