@@ -1,13 +1,25 @@
-const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const products = [
+  { name: 'toetsenbord', price: 45 },
+  { name: 'muis', price: 20 },
+  { name: 'monitor', price: 180 },
+  { name: 'webcam', price: 60 },
+];
 
-function filterAndDouble(numbers) {
-    const evenNumbers = numbers.filter((numbers) => numbers % 2 === 0);
-    const doubleNumbers = evenNumbers.map((numbers) => numbers * 2);
-
-    return doubleNumbers;
+function findFirstExpensive(items, limit) {
+    return items.find((product) => product.price > limit);
 }
+console.log(findFirstExpensive(products, 50));
 
-const resultArray = filterAndDouble(numbers);
+function findByName(items, name){
+    return items.find((product) => product.name === name);
+}
+console.log(findByName(products, 'muis'));
 
-console.log('De input array:', numbers);
-console.log('Gefilterd en verdubbeld:', resultArray);
+const mostExpensive = findFirstExpensive(products, 500);
+
+if (mostExpensive === undefined) {
+    console.log('Geen product gevonden boven die prijs');
+} 
+else {
+  console.log(mostExpensive.name);
+}
